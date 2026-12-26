@@ -1,0 +1,27 @@
+check.py
+K4 width 1: 81 patterns, 77 sparse, 54 adjacent repeated triangle pairs
+K4 width 2: 1772 patterns, 1299 sparse, 864 adjacent repeated triangle pairs
+K4 width 3: 10150 patterns, 6859 sparse, 4374 adjacent repeated triangle pairs
+K4 width 4: 34179 patterns, 22217 sparse, 13824 adjacent repeated triangle pairs
+K6 width 1: 111126 threshold patterns, 108556 sparse
+  sparse patterns by selected component sizes: [((), 7486), ((1,), 31380), ((1, 1), 26010), ((1, 1, 1), 3240), ((1, 2), 12420), ((2,), 20010), ((3,), 8010)]
+Three joins, width 1: tight vertex sets by size [(2, 6), (3, 2), (5, 1)] -> [(2, 19), (3, 4), (5, 2)] -> [(2, 38), (3, 8), (5, 4)]
+Three joins, width 2: tight vertex sets by size [(2, 6), (3, 2), (5, 1)] -> [(2, 19), (3, 4), (5, 2)] -> [(2, 38), (3, 8), (5, 4)]
+Three joins, width 3: tight vertex sets by size [(2, 6), (3, 2), (5, 1)] -> [(2, 19), (3, 4), (5, 2)] -> [(2, 38), (3, 8), (5, 4)]
+Affine palette over F_11: 121 triangles and 52 single edges
+  two components by (vertices, repetitions): [((4, 0), 76911), ((4, 1), 8631), ((5, 0), 80869), ((5, 1), 98138), ((5, 2), 20230), ((5, 3), 171), ((6, 0), 18163), ((6, 1), 45360), ((6, 2), 39843), ((6, 3), 12794)]
+  three graph edges by repetitions: [(0, 8539541), (1, 3006612), (2, 276170), (3, 3932)]
+Branch, non-square and capacity tests for widths 1 through 10000 passed
+
+check_seven.py
+K7 repetitions 0: 1 patterns, 1 sparse, 1 ordered-class representatives
+K7 repetitions 1: 210 patterns, 210 sparse, 2 ordered-class representatives
+K7 repetitions 2: 19285 patterns, 19250 sparse, 33 ordered-class representatives
+K7 repetitions 3: 1023435 patterns, 1015140 sparse, 1469 ordered-class representatives
+K7 repetitions 4: 34952799 patterns, 33866917 sparse, 115270 ordered-class representatives
+Two cores: [(2, 26), (3, 8), (4, 8), (5, 4), (6, 13)] tight supports before filling, 15 distinct gaps, 40 missing incidences
+After 80 additions: 5755385 old-set and complete-pair choices checked
+  tight support counts excluding lone new leaves: [(2, 121), (3, 88), (4, 8), (5, 44), (6, 93)]
+  edges 281, vertex-color pairs 514, color pairs 128
+Odd orders 7 through 901 in the 1 mod 6 family: 22650 boundary tests
+
