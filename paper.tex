@@ -36,32 +36,34 @@
 {\fontsize{19bp}{23bp}\selectfont\bfseries The linear threshold in the Erdős--Gyárfás problem\par}
 \vspace{6pt}{\large Zirun Nie\par}
 {\small Qiuzhen College, Tsinghua University\par}
-\vspace{3pt}Version 1.0, 27 December 2026
+\vspace{3pt}Version 2.0, 27 December 2026
 \end{center}
 
 \noindent\textbf{Abstract.}
-We prove the conjecture of Bennett, Cushman and Dudek that the generalized
-Ramsey number at the linear threshold has a limiting coefficient for every
-clique order \(p\). We determine the coefficients for six and seven vertices,
+We determine exactly when the general upper coefficient of Chen,
+Fan and Wang is sharp at the linear threshold of the Erdős--Gyárfás
+set-coloring problem. For sets of $s\ge2$ colors on each edge,
+the limiting coefficient equals $s$ for every odd clique order
+$p\ge3$ and is strictly less than $s$ for every even $p\ge4$.
+The odd case follows from a finite bound of $s(n-1)$ colors.
+For even orders we preserve a strict saving in vertex--color
+incidences while completing successively larger tight sets.
+For ordinary colorings the coefficient is strictly below one
+at every order $p\ge4$. At odd orders this follows by attaching
+a triangle at each unresolved incidence of a larger tight set.
+
+We prove the conjecture of Bennett, Cushman and Dudek that the
+coefficient exists for every clique order, and extend the limit
+theorem to every label size. We determine all coefficients for
+$3\le p\le7$. In particular,
 \[
  f(n,6,12)=\left(\frac56+o(1)\right)n,\qquad
  f(n,7,17)=\left(\frac{121}{133}+o(1)\right)n.
 \]
-The limit theorem extends to sets of \(s\) colors on each edge, and we
-determine the coefficients for all \(s\) when \(3\le p\le7\).
-For six vertices the coefficient is
-\[
- \max\left\{s-\frac16,\ \sqrt{h^2+2hs}-h\right\},
- \qquad h=\binom{3s-1}{2}.
-\]
-It is irrational for every \(s\ge3\).
-An incidence graph outside a set with too many repetitions gives a
-sparsity condition on finite optimal colorings. We use conflict-free
-matchings to pass from a finite coloring to arbitrarily large complete
-graphs. For six vertices we pack triangles and single edges subject
-to constraints on vertex--color pairs and pairs of colors.
-For seven vertices we identify a pattern of 133 edges that accounts
-for almost every edge in any asymptotically optimal ordinary coloring.
+For six vertices the coefficient is irrational for every $s\ge3$.
+For seven vertices we identify a pattern of $133$ edges that
+accounts for almost every edge in any asymptotically optimal
+ordinary coloring.
 
 \section{The limiting coefficient}
 
@@ -98,6 +100,49 @@ with \(k\) colors gives the asymptotic upper bound
 \((k/(m-1)+o(1))n\).
 The theorem also gives a lower bound \(\lp(n-1)\) for every finite order.
 
+The first version \cite{vone} proved Theorem~\ref{thm:limit},
+the coefficients through seven vertices and some further cases
+of $\lambda_{p,s}=s$ at odd orders.
+
+For fixed $p\ge5$ and $s\ge1$, Chen, Fan and Wang
+\cite[Theorem~1.5]{CFW} proved that for some $\eps_{p,s}>0$,
+\[
+ \left(s-\frac{p-3}{4p-10}-o(1)\right)n
+       \le L_{p,s}(n)
+       \le sn+O_{p,s}(n^{1-\eps_{p,s}}).
+\]
+They also obtained $\lambda_{4,s}=s-1/6$. Our next result
+determines when the general upper coefficient is sharp.
+
+\begin{theorem}\label{thm:parity}
+For every $p\ge3$ and $s\ge1$,
+\[
+                   \lambda_{p,s}=s
+                  \quad\Longleftrightarrow\quad
+        p=3\ \text{ or }\ (p\text{ is odd and }s\ge2).
+\]
+In all other cases $\lambda_{p,s}<s$. In particular,
+$\lambda_{p,1}<1$ for every $p\ge4$.
+For odd $p\ge5$ and $s\ge2$ one has $L_{p,s}(n)\ge s(n-1)$
+at every $n\ge p$. In a coloring attaining this lower bound,
+each color is a perfect matching, and every $a$ vertices,
+$3\le a\le p$, have at most $a-3$ repetitions.
+\end{theorem}
+
+Take two repeated triangles sharing just one vertex and just
+one color, missing at their common vertex. Their six edges
+have five vertices and three repetitions.
+Each further triangle attached in the same manner adds two
+vertices and two repetitions. Such a sequence can reach any
+odd order. In Section~\ref{sec:allodd} we show how to continue
+the argument when a missing color occurs on an outside edge,
+which adds just one vertex. Section~\ref{sec:allstrict} uses
+the parity restriction in the opposite direction. Starting
+from a repeated triangle, we share missing incidences to create
+larger tight sets whose orders remain odd. For ordinary colorings
+we can also start with four vertices and attach triangles one
+at a time, keeping every larger tight set even.
+
 For ordinary colorings, Bennett, Cushman, Dudek and Prałat \cite{BCDP}
 determined the coefficient \(5/6\) for \(p=4\).
 Bennett, Cushman and Dudek \cite{BCD58} obtained \(6/7\) for \(p=5\).
@@ -128,11 +173,9 @@ For every positive integer \(s\), the first five coefficients are
  & h&=\binom{3s-1}{2}.
 \end{aligned}
 \]
-More generally, \(\lp=s\) if \(p\ge5\) is odd and
-\(s\ge(p-1)/2\), or if \(p=6d+1\) with \(d\ge1\) and \(s\ge d+1\).
 \end{theorem}
 
-The values for \(p=3\), and for \(s=1\) with \(p=4,5\), are included
+The cases $p=3,4$ and the ordinary five-vertex case are included
 for comparison. We use \cite[Theorem 1]{BCD58} for \(\lambda_{5,1}\).
 For \(s\ge3\), the integer \(h^2+2hs=(h+s)^2-s^2\)
 lies strictly between \((h+s-1)^2\) and \((h+s)^2\),
@@ -1045,36 +1088,6 @@ and each clique uses \(c\), so they give at least
 repetitions. This excludes \(2a+3b=p-1\).
 \end{proof}
 
-\begin{proposition}\label{prop:odd}
-If \(p\ge5\) is odd and \(s\ge(p-1)/2\), then
-\(\lp=s\). The same conclusion holds for \(p=6d+1\)
-and \(s\ge d+1\), \(d\ge1\).
-\end{proposition}
-\begin{proof}
-The upper bound follows from the single-edge template and \(p=5\)
-has already been handled. For the first range, each chosen triangle
-has at least \(3s-p+2\) unused pairs, since at most \(p-4\) of
-its missing pairs can be used outside. By
-Lemma~\ref{lem:incidence}(3) any given pair is counted at most
-\((p-3)/2\) times. Since \(3s-p+2\ge(p-3)/2\), this gives
-\(U\ge N\), as required by \eqref{eq:cost}.
-
-Now suppose \(p=6d+1\) and \(s\ge d+1\). For each inactive
-chosen triangle list its \(3s-2\ge3d\) missing pairs.
-For each active one fix a four-set as in
-Lemma~\ref{lem:incidence}(1). These four-sets are all distinct.
-List the private unused pairs in each such four-set. There are
-at least
-\[
- (12s-8)-(p-5)-(3s-2)=9s-p-1\ge3d
-\]
-of them. If a pair occurs on \(a\) triangle lists and \(b\)
-four-set lists, then \(b\le2d-1\) by part 3 of that lemma.
-Choosing \(2\lfloor b/2\rfloor\) four-sets shows that
-\(a\le3d-1-3\lfloor b/2\rfloor\).
-Consequently \(a+b\le3d\). Counting the lists gives \(U\ge N\).
-\end{proof}
-
 \section{The seven-vertex lower bound}\label{sec:sevenlower}
 
 In this section \(p=7\) and \(s=1\). We show that
@@ -1375,8 +1388,248 @@ Lemma~\ref{lem:fill} now gives
  \max\left\{\frac{242L+2g}{2(133L+g)},\sqrt{\frac{64L}{133L+g}}\right\}.
 \]
 Letting \(\xi\downarrow0\) gives \(121/133\).
-Together with \eqref{eq:133} and Proposition~\ref{prop:odd},
-this completes the proof of Theorem~\ref{thm:values}.
+Together with \eqref{eq:133} this gives the ordinary
+seven-vertex coefficient. The case $s\ge2$ follows from
+the odd-order assertion proved next. This accounts for all
+entries of Theorem~\ref{thm:values}.
+
+\section{All odd clique orders for set-colorings}\label{sec:allodd}
+
+We prove a stronger incidence inequality than the one needed for
+the limiting coefficient. Throughout this section the labeling of
+the complete graph is sparse, $p\ge5$ and $s\ge2$. Write
+$\mathcal R$ for the family of all repeated triangles, including
+those not chosen in Section~\ref{sec:lower}. We call a vertex set
+$A$ tight if $2\le |A|<p$ and $r(A)=|A|-2$.
+A pair $(x,c)$ is missing in $A$ if $x\in A$ and $c$ occurs in
+the clique on $A$ but on no edge of that clique at $x$.
+Recall that it is unused if $c$ occurs on no edge at $x$ in
+the entire graph.
+
+\begin{lemma}\label{lem:oddhall}
+If $p$ is odd and $\mathcal R$ is nonempty, then
+\[
+                   U\ge (3s-5)|\mathcal R|+1.
+\]
+\end{lemma}
+\begin{proof}
+Put $b=3s-4\ge2$. For each $T\in\mathcal R$ we first find a
+tight clique $K_T$ with at least $b$ unused missing pairs.
+Start with $T$ and stop as soon as the current clique has this
+property. Otherwise choose a missing pair $(x,c)$ used outside
+and adjoin a vertex $z$ with $c$ on $xz$.
+
+At each step the old clique is tight and the new vertex supplies
+at least one repetition. Thus the new clique must be tight and
+cannot have order $p$. The only repeated occurrence among the
+new edges relative to the old clique and each other is this
+occurrence of $c$. It is disjoint from every old occurrence
+of $c$, so no repeated triangle is created.
+
+A tight clique on $m$ vertices has at least
+\[
+ m\left(s\binom m2-m+2\right)-2s\binom m2
+          =m(m-2)\left(\frac{s(m-1)}2-1\right)
+\]
+missing pairs. For $m=3$ the exact number is $3s-2=b+2$.
+For $m\ge4$ the displayed bound is at least $b+m-1$.
+Thus an extension is available whenever the stopping condition
+fails, and the process terminates before order $p$.
+
+Every tight subclique of $K_T$ on at least three vertices
+contains $T$. Indeed, if it contains the last vertex adjoined,
+removing that vertex costs at most one repetition. Its predecessor
+is therefore tight. Induction applies unless the subclique is
+itself a triangle, in which case it is $T$.
+
+Choose $b$ unused missing pairs in each $K_T$, forming a list
+$B_T$. Join two triangles when their lists intersect.
+We show that each connected component on $a$ triangles accounts
+for at least $(b-1)a+1$ distinct pairs.
+
+Start with a largest $K_T$ in the component, of order $d$.
+If $d\ge4$, consider its penultimate clique $A_0$, of order
+$d-1$. At most $b-1$ of the pairs missing in $A_0$ were unused.
+The preceding count gives at least $d-1$ used missing pairs:
+for $d=4$ it gives three, and for $d\ge5$ use the display with
+$m=d-1$. They must have distinct external witnesses since a vertex
+witnessing two of them adds at least two repetitions.
+Set aside $d-2$ witnesses outside $K_T$, each with its
+witnessing edge to $A_0$. Call their set $W$.
+
+We grow a tight clique $A$ starting with $K_T$. Its repeated
+triangles will be exactly the triangles selected so far, and
+it will avoid $W$ if $d\ge4$. In that case
+\[
+                       |A|\le p-d+1,
+\]
+since otherwise adjoining $p-|A|$ vertices from $W$ gives at
+least $p-2$ repetitions on $p$ vertices. For $d=3$ the clique
+will have odd size throughout, so $|A|\le p-2$.
+
+While unselected triangles remain in the component, take one,
+say $T'$, joined to a selected triangle. Let $(x,c)$ be a
+common listed pair and $K=K_{T'}$. The order bounds ensure
+$|A\cup K|\le p$. Let $I=A\cap K$, which contains $x$.
+Writing $C_Y$ for the colors used inside $Y$, we have
+\[
+ r(A\cup K)\ge r(A)+r(K)-r(I)
+                   +|(C_A\cap C_K)\setminus C_I|.
+\]
+This follows by first taking the edges of the two cliques.
+If $|I|\ge2$, sparsity forces $I$ to be tight and $c\in C_I$.
+For $|I|=2$ this contradicts the unused pair at $x$.
+For $|I|\ge3$ the tight subclique property of $K$ gives
+$T'\subseteq A$, contrary to the induction hypothesis.
+
+Thus $I=\{x\}$. The shared color $c$ already gives the
+repetition needed for tightness of $A\cup K$. The union
+must have fewer than $p$ vertices, the only common color
+is $c$, and the edges between the two sides outside $x$
+use entirely fresh colors. No repeated triangle crosses
+the two sides since the shared color is absent at $x$.
+Exactly $T'$ is added to the repeated triangles.
+For $d=3$ the order rises by two as required.
+
+If $d\ge4$, no vertex of $W$ can lie in $K$. Its witnessing
+edge would either cross the two sides, contradicting freshness,
+or meet $A_0$ at $x$. In the latter case its witnessing color
+belongs to both cliques and hence is $c$, again impossible
+at $x$. This verifies the induction.
+
+Each new list meets the union of the earlier lists only in
+$(x,c)$, since the cliques have only this vertex and this
+color in common. Thus the component accounts for
+$b+(a-1)(b-1)$ pairs. Distinct components have disjoint lists,
+which proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of the odd-order assertion of Theorem~\ref{thm:parity}]
+For $p=3$ the claim follows from $\lambda_{3,s}=s$ in
+Section~\ref{sec:palette}. Assume $p\ge5$ is odd, $s\ge2$ and $k\le s(n-1)$.
+Lemma~\ref{lem:cleanup} gives sparsity. Since
+$N\le|\mathcal R|$ by the independent repetitions, a nonempty
+$\mathcal R$ would give $U>N$ by Lemma~\ref{lem:oddhall},
+contrary to \eqref{eq:cost}. Otherwise $N=0$ and the same
+identity forces $U=0$ and $k=s(n-1)$. In particular every
+color is a perfect matching. Moreover, a tight clique on at
+least three vertices would have a missing pair. Since $U=0$,
+the extension in the proof of Lemma~\ref{lem:oddhall} could
+be repeated up to order $p$, contradicting sparsity. Thus each
+$a$-set with $3\le a\le p$ has at most $a-3$ repetitions.
+The single-edge template gives
+the matching asymptotic upper bound.
+\end{proof}
+
+\section{Constructions with a strict saving}\label{sec:allstrict}
+
+To improve strictly on the coefficient $s$, we may spend
+arbitrarily many edges on making tight sets complete. Edges with
+private colors cost exactly $2s$ incidences each, so any positive
+saving survives. We use this observation at successive sizes of
+tight sets.
+
+\begin{lemma}\label{lem:iterate}
+Let $m\ge3$, $h\ge2$ and $p\not\equiv1\pmod h$.
+Suppose $F$ is sparse, every tight set spans a clique, and every
+tight set on at least $m$ vertices has order $1\bmod h$.
+If the number $u$ of vertex--color pairs in $J_{\le m-1}(F)$
+satisfies $u<2s e(F)$, then $\lambda_{p,s}<s$.
+\end{lemma}
+\begin{proof}
+Suppose first that $m<p$. Let $B$ consist of the vertex--color
+pairs in $J(F)$ outside $J_{\le m-1}(F)$. Apply
+Lemma~\ref{lem:share} with $0<\xi<2se(F)-u$.
+Consider a tight or denser set on at most $p$ vertices using
+edges of $q\ge2$ copies. Each fragment is tight and contains
+a pair from $B$, so its order $a_i$ is at least $m$. Each
+joining pair contains just one graph vertex. Thus the union
+is tight of order
+\[
+           a=1+\sum_{i=1}^q(a_i-1)\ge 2m-1,\qquad
+                                      a\equiv1\pmod h.
+\]
+In particular this order cannot be $p$, proving sparsity.
+
+Complete all tight supports by adding $g$ missing edges with
+$s$ private colors on each. This preserves all repetition
+counts. As in Lemma~\ref{lem:fill}, a tight set containing
+old edges has the same vertices as a tight set of old edges.
+In particular its support is now complete. No added edge lies
+inside a tight support of order at most $2m-2$ from the old
+graph, since all such supports were internal and complete.
+The new labeling $F'$ therefore has the required congruence
+for all tight sets of order at least $2m-1$, and the number
+of vertex--color pairs in $J_{\le 2m-2}(F')$ is at most
+\[
+          L(u+\xi)+2sg<2s\big(Le(F)+g\big)=2se(F').
+\]
+This replaces $m$ by $2m-1$. After finitely many iterations
+we have $m\ge p$, so the strict inequality holds for all
+the vertex--color pairs in $J(F)$.
+
+Finally take the disjoint union with sufficiently many single
+edges on new vertices with private labels. No tight set meets
+two components, since the values of $\sigma$ add. Each new
+edge adds $2s$ vertex--color pairs and $\binom s2<s^2$
+color--color pairs. Hence the resulting template has cost
+strictly less than $s$. Theorem~\ref{thm:pack} concludes the proof.
+\end{proof}
+
+\begin{proof}[Proof of the strict inequalities in Theorem~\ref{thm:parity}]
+For even $p\ge4$ use $F=T_s$ with $m=3$ and $h=2$.
+The only tight support larger than an edge is the triangle
+itself, and the incidence count is $6s-1<6s$.
+
+Now suppose $s=1$ and $p\ge5$ is odd. Here we can pay for
+one missing pair by attaching a single triangle. Its repeated
+color saves one incidence, and its only missing pair is the
+one we wanted to include. This allows us to increase the order
+of a tight set by exactly two, starting at order four.
+
+Write $U_j(F)$ for the vertex--color pairs of $J_{\le j}(F)$.
+Start with the clique on $x,a,b,c$ with $xa,xb$ red, $ab,xc$
+blue, and private colors on the remaining two edges. The only
+repeated triangle is $xab$. Its missing pair $(x,\text{blue})$
+is used on $xc$. The clique has two repetitions, and
+$|U_3(F)|=11=2e(F)-1$.
+
+We maintain a sparse graph in which every tight support is
+complete, each tight support of order at least four has even
+order, and $|U_3(F)|=2e(F)-1$. If some vertex--color pair in
+$J(F)$ lies outside $U_3(F)$, choose one, say $(v,\gamma)$,
+of least possible supporting order $m$. Thus $m\ge4$ and $m$
+is even. Adjoin two new vertices $y,z$ and the three edges
+$vy,vz$ in one fresh color and $yz$ in color $\gamma$.
+
+Consider a set of edges on at most $p$ vertices containing
+both old and new edges. Its $\sigma$ is the sum of the two
+fragment values minus the number of shared symbols. Only
+$v,\gamma$ can be shared. Thus a tight or denser set is tight,
+both fragments are tight and both symbols are shared.
+No single edge contains both symbols. The two spokes miss
+$\gamma$, and a spoke with the base has $\sigma=3$. Thus
+the new fragment is the whole triangle. The old fragment
+has order at least $m$, and the mixed support has even order
+at least $m+2$. In particular it misses order $p$.
+
+Complete every tight support with privately colored edges.
+As in Lemma~\ref{lem:fill}, the only new vertex sets of tight
+subgraphs are the endpoint pairs of the new edges.
+Each added private edge accounts
+for two new pairs in $U_3$. The triangle itself added five
+actual incidences and the pair $(v,\gamma)$, so $|U_3|=2e-1$
+still holds. Every old tight support was complete, and every
+mixed tight support has order at least $m+2$. Hence neither
+the attachment nor the completion creates a pair of supporting
+order at most $m$ outside $U_3$ that was not already there.
+
+Each step therefore removes one of the finitely many remaining
+pairs of minimum supporting order, and that order is bounded
+by $p-1$. At termination all vertex--color pairs in $J(F)$
+belong to $U_3(F)$. Adding disjoint single edges as in
+Lemma~\ref{lem:iterate} gives a template of cost below one.
+\end{proof}
 
 \section*{Acknowledgment}
 I asked for substantial open problems where a method developed for
@@ -1385,8 +1638,12 @@ results supported by the argument. This led to the use of sparsity
 and random constructions from the Brown--Erdős--Sós problem at
 the linear coloring threshold, including the set-coloring extension.
 Astra, an AI assistant from OpenAI, identified the conjecture and
-the recent work on set-colorings, developed the constructions and
-proofs, checked the sources and finite examples, and drafted this paper.
+the recent work on set-colorings, developed the constructions
+and proofs, checked the sources and finite examples, and drafted
+this paper. I asked that earlier results be strengthened by returning
+to their open cases. In this revision Astra developed the argument
+with reserved vertices and the iterative constructions in
+Sections~\ref{sec:allodd} and~\ref{sec:allstrict}.
 
 \begin{thebibliography}{99}
 \raggedright
@@ -1451,6 +1708,9 @@ C. McDiarmid, On the method of bounded differences,
 in \emph{Surveys in Combinatorics, 1989},
 London Math. Soc. Lecture Note Ser. \textbf{141},
 Cambridge Univ. Press, Cambridge, 1989, 148--188.
+\bibitem{vone}
+Z. Nie, The linear threshold in the Erdős--Gyárfás problem,
+version 1.0, 27 December 2026.
+\href{https://github.com/GhoulRabbit/linear-threshold-erdos-gyarfas/tree/5cdc07f08e4b6365cf73a92b8b5dc5d7c8612cfe}{GitHub, commit \texttt{5cdc07f}}.
 \end{thebibliography}
 \end{document}
-

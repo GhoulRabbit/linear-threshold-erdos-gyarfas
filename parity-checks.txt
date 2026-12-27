@@ -1,0 +1,10 @@
+seed 3 s 1 actual 5 low 5 tight orders [2, 3]
+seed 3 s 2 actual 11 low 11 tight orders [2, 3]
+seed 3 s 3 actual 17 low 17 tight orders [2, 3]
+seed 3 s 10 actual 59 low 59 tight orders [2, 3]
+seed 3 s 50 actual 299 low 299 tight orders [2, 3]
+seed 4 s 1 actual 11 low 11 tight orders [2, 3, 4]
+seed 5 s 1 actual 18 low 19 tight orders [2, 3, 5]
+reserve estimates checked for s=2..100 and m=3..500
+order and reserve ranges checked at odd p=5..299
+all five K4 attachments checked before and after completion

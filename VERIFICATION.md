@@ -9,6 +9,7 @@ xelatex -interaction=nonstopmode -halt-on-error paper.tex
 xelatex -interaction=nonstopmode -halt-on-error paper.tex
 python check.py
 python check_seven.py
+python check_parity.py
 ~~~
 
 [Expected output](checks.txt) records one run with the two file names
@@ -60,8 +61,40 @@ violation. The final graph has 281 edges, 514 vertex–color pairs
 and 128 color pairs in the supports through order four. This small
 example tests the local mechanism. The negligible ratio of filling
 edges to original copies is obtained by the alteration lemma.
-The final arithmetic check tests the multiplicity constraint in
-Proposition 8.2 at 22,650 boundary instances.
+The final arithmetic check tests a multiplicity estimate used in
+version 1.0, Proposition 8.2, at 22,650 boundary instances.
+The uniform odd-order proof in version 2.0 supersedes that proposition.
+
+## Version 2.0 and the parity criterion
+
+[Version 1.0](https://github.com/GhoulRabbit/linear-threshold-erdos-gyarfas/tree/5cdc07f08e4b6365cf73a92b8b5dc5d7c8612cfe)
+already proves convergence, the values through seven vertices
+and two further ranges at odd orders. The two earlier programs
+and their recorded output have been retained and checked by rerunning.
+The new [parity checks](check_parity.py) have separate
+[recorded output](parity-checks.txt).
+
+The new program enumerates every nonempty edge subset of the
+triangular and four-vertex seeds, and a five-vertex comparison.
+It tests triangle labels of sizes 1, 2, 3, 10 and 50. It checks
+the tight orders and the strict saving in the vertex–color count
+at the specified cutoff. The attachment check examines every
+eligible pair of the four-vertex seed and every nonempty fragment
+after the attachment, both before and after completion.
+The program also checks the reserve
+inequalities for label sizes 2 through 100 and clique orders 3 through
+500, and the step sizes for odd orders 5 through 299. The general
+growth and packing arguments are proved in the paper.
+
+[Chen, Fan and Wang, Theorem 1.5, page 4](https://arxiv.org/pdf/2612.01688v1#page=4)
+give the coefficient s−1/6 at order four, and for p≥5 the general
+interval from s−(p−3)/(4p−10) to s. Version 2.0 determines exactly
+when the upper endpoint is attained for every s≥1. For s=1
+it proves strict improvement for every p≥4.
+Searches on 27 December 2026 for the authors, arXiv identifier,
+linear threshold, parity, set-coloring and generalized Ramsey
+coefficients, including GitHub repository names, descriptions and
+READMEs, found no earlier result with this classification.
 
 ## Source checks, 27 December 2026 in Beijing
 
@@ -94,4 +127,3 @@ the six- and seven-vertex parameters, and the proposed coefficients.
 No earlier proof of the general linear limit or matching solution at
 six or seven vertices turned up in the material checked. The searches
 are limited by indexing and do not establish priority.
-
